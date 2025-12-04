@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión - Veterinaria Pochita{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-paw fa-3x text-primary mb-3"></i>
+                            <h3 class="fw-bold">Iniciar Sesión</h3>
+                            <p class="text-muted">Accede a tu cuenta de Veterinaria Pochita</p>
+                        </div>
+                        
+                        <!-- Alert para mensajes -->
+                        <div id="login-alert" class="alert d-none" role="alert"></div>
+                        
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">
+                                    <i class="fas fa-user"></i> Usuario
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control form-control-lg" 
+                                    id="username" 
+                                    name="username"
+                                    placeholder="Ingresa tu usuario"
+                                    required
+                                >
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock"></i> Contraseña
+                                </label>
+                                <input 
+                                    type="password" 
+                                    class="form-control form-control-lg" 
+                                    id="password" 
+                                    name="password"
+                                    placeholder="Ingresa tu contraseña"
+                                    required
+                                >
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input 
+                                    type="checkbox" 
+                                    class="form-check-input" 
+                                    id="remember-me"
+                                >
+                                <label class="form-check-label" for="remember-me">
+                                    Recordarme
+                                </label>
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="text-center">
+                            <p class="mb-2">¿No tienes una cuenta?</p>
+                            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#petPreRegisterModal">
+                                <i class="fas fa-paw"></i> Registrar Mascota y Crear Cuenta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal de Pre-registro de Mascota -->
+<div class="modal fade" id="petPreRegisterModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-paw"></i> Paso 1: Registra tu Mascota
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> Primero registra los datos de tu mascota. Luego crearás tu cuenta y tu mascota se asociará automáticamente.
+                </div>
+                
+                <div id="pet-prereg-alert" class="alert d-none" role="alert"></div>
+                
+                <form id="pet-preregister-form">
+                    <h6 class="mb-3"><i class="fas fa-paw"></i> Datos de la Mascota</h6>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="pet-name" class="form-label">Nombre de la Mascota *</label>
+                            <input type="text" class="form-control" id="pet-name" name="name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="pet-species" class="form-label">Especie *</label>
+                            <select class="form-select" id="pet-species" name="species" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="PERRO">Perro</option>
+                                <option value="GATO">Gato</option>
+                                <option value="AVE">Ave</option>
+                                <option value="ROEDOR">Roedor</option>
+                                <option value="REPTIL">Reptil</option>
+                                <option value="OTRO">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="pet-breed" class="form-label">Raza</label>
+                            <input type="text" class="form-control" id="pet-breed" name="breed">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="pet-gender" class="form-label">Sexo *</label>
+                            <select class="form-select" id="pet-gender" name="gender" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="MACHO">Macho</option>
+                                <option value="HEMBRA">Hembra</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="pet-birth-date" class="form-label">Fecha de Nacimiento</label>
+                            <input type="date" class="form-control" id="pet-birth-date" name="birth_date" max="">
+                            <small class="text-muted">No puede ser fecha futura</small>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="pet-color" class="form-label">Color</label>
+                            <input type="text" class="form-control" id="pet-color" name="color">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="pet-weight" class="form-label">Peso (kg)</label>
+                            <input type="number" step="0.1" class="form-control" id="pet-weight" name="weight">
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h6 class="mb-3"><i class="fas fa-user"></i> Tus Datos</h6>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="owner-name" class="form-label">Tu Nombre Completo *</label>
+                            <input type="text" class="form-control" id="owner-name" name="owner_name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="owner-email" class="form-label">Tu Email *</label>
+                            <input type="email" class="form-control" id="owner-email" name="owner_email" required>
+                            <small class="text-muted">Usa este email cuando crees tu cuenta</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="owner-phone" class="form-label">Tu Teléfono</label>
+                        <input type="tel" class="form-control" id="owner-phone" name="owner_phone" placeholder="+56912345678">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="pet-notes" class="form-label">Notas Adicionales</label>
+                        <textarea class="form-control" id="pet-notes" name="notes" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="pet-prereg-submit">
+                    <i class="fas fa-arrow-right"></i> Continuar al Registro
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Registro -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-user-plus"></i> Registro de Cliente
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="register-alert" class="alert d-none" role="alert"></div>
+                
+                <form id="register-form">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="reg-username" class="form-label">Usuario *</label>
+                            <input type="text" class="form-control" id="reg-username" name="username" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="reg-email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="reg-email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="reg-first-name" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="reg-first-name" name="first_name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="reg-last-name" class="form-label">Apellido *</label>
+                            <input type="text" class="form-control" id="reg-last-name" name="last_name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="reg-rut" class="form-label">RUT</label>
+                            <input type="text" class="form-control" id="reg-rut" name="rut" placeholder="12345678-9">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="reg-phone" class="form-label">Teléfono</label>
+                            <input type="text" class="form-control" id="reg-phone" name="phone" placeholder="+56912345678">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="reg-address" class="form-label">Dirección</label>
+                        <textarea class="form-control" id="reg-address" name="address" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="reg-password" class="form-label">Contraseña *</label>
+                            <input type="password" class="form-control" id="reg-password" name="password" required>
+                            <small class="text-muted">Mínimo 8 caracteres</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="reg-password-confirm" class="form-label">Confirmar Contraseña *</label>
+                            <input type="password" class="form-control" id="reg-password-confirm" name="password_confirm" required>
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" name="role" value="CLIENTE">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="register-submit">
+                    <i class="fas fa-user-plus"></i> Registrarse
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/login.js"></script>
+{% endblock %}
+

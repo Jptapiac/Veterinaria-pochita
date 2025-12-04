@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Veterinaria Pochita{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+            <div class="position-sticky pt-3">
+                <div class="text-center mb-4">
+                    <div class="user-avatar mb-2">
+                        <i class="fas fa-user-circle fa-4x text-primary"></i>
+                    </div>
+                    <h6 id="user-name" class="mb-1">Cargando...</h6>
+                    <small id="user-role" class="text-muted">Usuario</small>
+                </div>
+                
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard/">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item" id="menu-calendar">
+                        <a class="nav-link" href="/calendario/">
+                            <i class="fas fa-calendar-alt"></i> Calendario de Citas
+                        </a>
+                    </li>
+                    <li class="nav-item" id="menu-pets">
+                        <a class="nav-link" href="#" data-section="pets">
+                            <i class="fas fa-paw"></i> Mis Mascotas
+                        </a>
+                    </li>
+                    <li class="nav-item" id="menu-appointments">
+                        <a class="nav-link" href="#" data-section="appointments">
+                            <i class="fas fa-clock"></i> Mis Citas
+                        </a>
+                    </li>
+                    <li class="nav-item" id="menu-products">
+                        <a class="nav-link" href="#" data-section="products">
+                            <i class="fas fa-shopping-bag"></i> Productos
+                        </a>
+                    </li>
+                    <li class="nav-item" id="menu-profile">
+                        <a class="nav-link" href="#" data-section="profile">
+                            <i class="fas fa-user"></i> Mi Perfil
+                        </a>
+                    </li>
+                </ul>
+                
+                <hr>
+                
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="#" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2" id="page-title">
+                    <i class="fas fa-home"></i> Dashboard
+                </h1>
+            </div>
+            
+            <!-- Alert Messages -->
+            <div id="dashboard-alert" class="alert d-none" role="alert"></div>
+            
+            <!-- Dashboard Stats (visible para recepcionistas y veterinarios) -->
+            <div id="stats-section" class="d-none mb-4">
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="card stat-card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-calendar-check fa-2x text-primary mb-2"></i>
+                                <h3 id="stat-appointments" class="mb-0">-</h3>
+                                <p class="text-muted mb-0">Citas Hoy</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-paw fa-2x text-success mb-2"></i>
+                                <h3 id="stat-pets" class="mb-0">-</h3>
+                                <p class="text-muted mb-0">Mascotas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                                <h3 id="stat-pending" class="mb-0">-</h3>
+                                <p class="text-muted mb-0">Pendientes</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-box fa-2x text-info mb-2"></i>
+                                <h3 id="stat-products" class="mb-0">-</h3>
+                                <p class="text-muted mb-0">Productos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div id="content-area">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-calendar-alt"></i> Próximas Citas
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="upcoming-appointments" class="list-group">
+                                    <p class="text-muted">Cargando...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-info-circle"></i> Acciones Rápidas
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <a href="/calendario/" class="btn btn-primary btn-lg" id="btn-agendar-cita">
+                                        <i class="fas fa-calendar-plus"></i> Agendar Nueva Cita
+                                    </a>
+                                    <button class="btn btn-outline-primary" data-section="pets" id="btn-ver-mascotas">
+                                        <i class="fas fa-paw"></i> Ver Mis Mascotas
+                                    </button>
+                                    <button class="btn btn-outline-primary" data-section="products" id="btn-ver-productos">
+                                        <i class="fas fa-shopping-bag"></i> Ver Productos
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
+

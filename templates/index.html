@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Veterinaria Pochita{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold mb-4">
+                    Cuidamos a tus mascotas con <span class="text-primary">amor</span> y <span class="text-primary">profesionalismo</span>
+                </h1>
+                <p class="lead mb-4">
+                    Atención veterinaria de calidad, venta de productos y servicios especializados para el bienestar de tus compañeros.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="/login/" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-alt"></i> Agendar Cita
+                    </a>
+                    <a href="#servicios" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-info-circle"></i> Más Información
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-dog hero-icon"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Servicios Section -->
+<section id="servicios" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-stethoscope text-primary"></i> Nuestros Servicios
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                        <h5 class="card-title">Consultas Veterinarias</h5>
+                        <p class="card-text">
+                            Atención profesional con veterinarios especializados para el diagnóstico y tratamiento de tus mascotas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <h5 class="card-title">Vacunación</h5>
+                        <p class="card-text">
+                            Programas completos de vacunación para mantener a tu mascota protegida y saludable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h5 class="card-title">Cirugías</h5>
+                        <p class="card-text">
+                            Procedimientos quirúrgicos con tecnología moderna y cuidados post-operatorios especializados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h5 class="card-title">Venta de Productos</h5>
+                        <p class="card-text">
+                            Amplio catálogo de alimentos, medicamentos y accesorios para el cuidado de tu mascota.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <h5 class="card-title">Ficha Médica Digital</h5>
+                        <p class="card-text">
+                            Sistema completo de registro y seguimiento del historial médico de tu mascota.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="service-icon mb-3">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h5 class="card-title">Agendamiento Online</h5>
+                        <p class="card-text">
+                            Reserva tu hora de atención de forma rápida y sencilla a través de nuestra plataforma.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Nosotros Section -->
+<section id="nosotros" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="mb-4">
+                    <i class="fas fa-building text-primary"></i> Sobre Nosotros
+                </h2>
+                <p class="lead">
+                    Veterinaria Pochita S.A. es un centro veterinario dedicado al cuidado integral de mascotas.
+                </p>
+                <p>
+                    Contamos con profesionales altamente calificados y tecnología de punta para brindar 
+                    la mejor atención a tus compañeros. Nuestro compromiso es el bienestar y la salud 
+                    de cada uno de nuestros pacientes.
+                </p>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        Veterinarios certificados y especializados
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        Instalaciones modernas y equipadas
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        Atención personalizada para cada mascota
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        Sistema de agendamiento eficiente
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-hospital about-icon"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contacto Section -->
+<section id="contacto" class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="mb-4">
+            <i class="fas fa-envelope"></i> ¿Necesitas Agendar una Cita?
+        </h2>
+        <p class="lead mb-4">
+            Contáctanos a través de WhatsApp o por correo electrónico. Estaremos encantados de ayudarte.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="https://wa.me/56949729777?text=Hola,%20quiero%20agendar%20una%20cita%20para%20mi%20mascota" 
+               target="_blank" 
+               class="btn btn-light btn-lg">
+                <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+            </a>
+            <a href="mailto:lepepewish@gmail.com?subject=Solicitud%20de%20Cita&body=Hola,%0D%0A%0D%0A" 
+               class="btn btn-outline-light btn-lg">
+                <i class="fas fa-envelope"></i> Enviar Correo
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
